@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive Sales Dashboard</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--brand:#2563eb;--good:#16a34a;--warn:#d97706;--bad:#dc2626;--bad2:#f97316;--hero:#0f172a;--hero-ink:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1120;--card:#141c2f;--ink:#e5e7eb;--mute:#94a3b8;--line:#243049;--brand:#60a5fa;--good:#34d399;--warn:#fbbf24;--bad:#f87171;--bad2:#fb923c;--hero:#1d4ed8;--hero-ink:#fff;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+h1{font-size:26px;margin:0}.sub{color:var(--mute);font-size:14px}
+.hero{background:var(--hero);color:var(--hero-ink);border-radius:16px;padding:24px 26px;margin-bottom:16px}
+.hero .tag{font-size:12px;letter-spacing:.1em;font-weight:700;opacity:.75}.hero p{font-size:20px;line-height:1.45;margin:6px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.kpi .n{font-size:28px;font-weight:700}.kpi .l{color:var(--mute);font-size:13px}.kpi.bad .n{color:var(--bad)}.kpi.good .n{color:var(--good)}
+.card{margin-bottom:16px}h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}
+h3{font-size:19px;margin:0 0 10px}svg{width:100%;height:auto;display:block}
+.t{font:14px system-ui,sans-serif;fill:var(--ink)}.tb{font:700 14px system-ui,sans-serif;fill:var(--ink)}.ts{font:12px system-ui,sans-serif;fill:var(--mute)}
+.c-good{fill:var(--good)}.c-warn{fill:var(--warn)}.c-bad{fill:var(--bad)}.c-bad2{fill:var(--bad2)}.c-brand{fill:var(--brand)}
+.bar-v{font:600 11px system-ui,sans-serif;fill:#fff}.grid{stroke:var(--line)}.avg{stroke:var(--warn);stroke-width:1.5;stroke-dasharray:5 4}
+.pill{fill:var(--line)}.pill-t{font:700 13px system-ui,sans-serif;fill:var(--ink)}.pill-bad{fill:var(--bad)}.pill-bad-t{font:700 13px system-ui,sans-serif;fill:#fff}
+.so{color:var(--mute);font-size:14px;margin:8px 0 0}.so b{color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ul{margin:6px 0 0;padding-left:20px}li{margin:5px 0;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.num{font-weight:700;color:var(--good);white-space:nowrap}
+footer{color:var(--mute);font-size:12.5px;margin-top:10px}
+@media (max-width:800px){.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.hero p{font-size:18px}}
+@media print{body{background:#fff}.card,.kpi{break-inside:avoid}}
+</style></head><body><div class="wrap">
+<header><div><h1>Executive Sales Dashboard</h1><div class="sub">Orders 2024-01-01 to 2024-12-30 · Source: sales data warehouse (ETL project, Lesson 45)</div></div></header>
+
+<section class="hero"><div class="tag">BOTTOM LINE</div><p>Only <b>48%</b> of the ₹16.14 lakh ordered became revenue. Cancellations and refunds cost <b>₹5.64 lakh</b> (35%) and another <b>₹2.81 lakh</b> (17%) sits in “pending”. Recovering just a quarter of each would add about <b>₹2.11 lakh</b> (<b>+27%</b> revenue) without winning a single new customer.</p></section>
+
+<section class="kpis">
+<div class="kpi good"><div class="n">₹7.69 lakh</div><div class="l">Completed revenue (980 orders)</div></div>
+<div class="kpi"><div class="n">47.6%</div><div class="l">Order value that became revenue</div></div>
+<div class="kpi bad"><div class="n">₹5.64 lakh</div><div class="l">Lost to cancellations + refunds</div></div>
+<div class="kpi"><div class="n">₹785</div><div class="l">Average completed order</div></div>
+</section>
+
+<section class="card"><h2>1 · Where the money goes</h2><h3>Just 48% of order value is completed; 35% is cancelled or refunded</h3><svg viewBox="0 0 640 230" role="img" aria-label="Order value by status"><text x="0" y="40" class="t">Completed</text><rect x="100" y="18" width="330.0" height="32" rx="5" class="c-good"/><text x="438.0" y="34" class="tb">₹7.69 lakh</text><text x="438.0" y="49" class="ts">48% of order value</text><text x="0" y="92" class="t">Pending</text><rect x="100" y="70" width="120.6" height="32" rx="5" class="c-warn"/><text x="228.6" y="86" class="tb">₹2.81 lakh</text><text x="228.6" y="101" class="ts">17% of order value</text><text x="0" y="144" class="t">Cancelled</text><rect x="100" y="122" width="127.2" height="32" rx="5" class="c-bad"/><text x="235.2" y="138" class="tb">₹2.96 lakh</text><text x="235.2" y="153" class="ts">18% of order value</text><text x="0" y="196" class="t">Refunded</text><rect x="100" y="174" width="114.9" height="32" rx="5" class="c-bad2"/><text x="222.9" y="190" class="tb">₹2.68 lakh</text><text x="222.9" y="205" class="ts">17% of order value</text></svg>
+<p class="so"><b>So what:</b> ₹2.81 lakh in pending orders is revenue we have not collected. It is the fastest lever because these orders already exist; cancellations and refunds (₹5.64 lakh) are the bigger prize.</p></section>
+
+<section class="grid2">
+<div class="card"><h2>2 · Trend</h2><h3>Monthly revenue (₹ thousand) is flat: H2 is 1.9% below H1</h3><svg viewBox="0 0 520 245" role="img" aria-label="Monthly completed revenue"><line x1="46" x2="515" y1="215.0" y2="215.0" class="grid"/><text x="40" y="219.0" class="ts" text-anchor="end">₹0k</text><line x1="46" x2="515" y1="129.4" y2="129.4" class="grid"/><text x="40" y="133.4" class="ts" text-anchor="end">₹36k</text><line x1="46" x2="515" y1="43.7" y2="43.7" class="grid"/><text x="40" y="47.7" class="ts" text-anchor="end">₹71k</text><rect x="52.0" y="56.2" width="28" height="158.8" rx="4" class="c-brand"/><text x="66.0" y="71.2" class="bar-v" text-anchor="middle">66</text><text x="66.0" y="232" class="ts" text-anchor="middle">Jan</text><rect x="90.5" y="48.6" width="28" height="166.4" rx="4" class="c-brand"/><text x="104.5" y="63.6" class="bar-v" text-anchor="middle">69</text><text x="104.5" y="232" class="ts" text-anchor="middle">Feb</text><rect x="129.0" y="61.6" width="28" height="153.4" rx="4" class="c-brand"/><text x="143.0" y="76.6" class="bar-v" text-anchor="middle">64</text><text x="143.0" y="232" class="ts" text-anchor="middle">Mar</text><rect x="167.5" y="80.0" width="28" height="135.0" rx="4" class="c-brand"/><text x="181.5" y="95.0" class="bar-v" text-anchor="middle">56</text><text x="181.5" y="232" class="ts" text-anchor="middle">Apr</text><rect x="206.0" y="63.0" width="28" height="152.0" rx="4" class="c-brand"/><text x="220.0" y="78.0" class="bar-v" text-anchor="middle">63</text><text x="220.0" y="232" class="ts" text-anchor="middle">May</text><rect x="244.5" y="49.2" width="28" height="165.8" rx="4" class="c-brand"/><text x="258.5" y="64.2" class="bar-v" text-anchor="middle">69</text><text x="258.5" y="232" class="ts" text-anchor="middle">Jun</text><rect x="283.0" y="76.2" width="28" height="138.8" rx="4" class="c-brand"/><text x="297.0" y="91.2" class="bar-v" text-anchor="middle">58</text><text x="297.0" y="232" class="ts" text-anchor="middle">Jul</text><rect x="321.5" y="43.7" width="28" height="171.3" rx="4" class="c-brand"/><text x="335.5" y="58.7" class="bar-v" text-anchor="middle">71</text><text x="335.5" y="232" class="ts" text-anchor="middle">Aug</text><rect x="360.0" y="71.6" width="28" height="143.4" rx="4" class="c-brand"/><text x="374.0" y="86.6" class="bar-v" text-anchor="middle">60</text><text x="374.0" y="232" class="ts" text-anchor="middle">Sep</text><rect x="398.5" y="69.3" width="28" height="145.7" rx="4" class="c-brand"/><text x="412.5" y="84.3" class="bar-v" text-anchor="middle">61</text><text x="412.5" y="232" class="ts" text-anchor="middle">Oct</text><rect x="437.0" y="59.4" width="28" height="155.6" rx="4" class="c-brand"/><text x="451.0" y="74.4" class="bar-v" text-anchor="middle">65</text><text x="451.0" y="232" class="ts" text-anchor="middle">Nov</text><rect x="475.5" y="56.7" width="28" height="158.3" rx="4" class="c-brand"/><text x="489.5" y="71.7" class="bar-v" text-anchor="middle">66</text><text x="489.5" y="232" class="ts" text-anchor="middle">Dec</text><line x1="46" x2="515" y1="61.3" y2="61.3" class="avg"/></svg>
+<p class="so"><b>So what:</b> average month is ₹64k with no growth momentum, so growth has to come from fixing leakage, not waiting for demand.</p></div>
+<div class="card"><h2>3 · Categories</h2><h3>Books earns the most; Home leaks the most (39%)</h3><svg viewBox="0 0 520 262" role="img" aria-label="Revenue and leakage by category"><text x="505" y="12" class="ts" text-anchor="end">Share of order value</text><text x="505" y="26" class="ts" text-anchor="end">cancelled or refunded</text><text x="0" y="61" class="t">Books</text><rect x="88" y="40" width="170.0" height="30" rx="5" class="c-brand"/><text x="266.0" y="60" class="tb">₹2.88 lakh</text><rect x="445" y="40" width="62" height="30" rx="15" class="pill"/><text x="476" y="60" class="pill-t" text-anchor="middle">34%</text><text x="0" y="105" class="t">Sports</text><rect x="88" y="84" width="111.7" height="30" rx="5" class="c-brand"/><text x="207.7" y="104" class="tb">₹1.90 lakh</text><rect x="445" y="84" width="62" height="30" rx="15" class="pill"/><text x="476" y="104" class="pill-t" text-anchor="middle">33%</text><text x="0" y="149" class="t">Home</text><rect x="88" y="128" width="79.1" height="30" rx="5" class="c-brand"/><text x="175.1" y="148" class="tb">₹1.34 lakh</text><rect x="445" y="128" width="62" height="30" rx="15" class="pill-bad"/><text x="476" y="148" class="pill-bad-t" text-anchor="middle">39%</text><text x="0" y="193" class="t">Electronics</text><rect x="88" y="172" width="59.3" height="30" rx="5" class="c-brand"/><text x="155.3" y="192" class="tb">₹1.01 lakh</text><rect x="445" y="172" width="62" height="30" rx="15" class="pill"/><text x="476" y="192" class="pill-t" text-anchor="middle">36%</text><text x="0" y="237" class="t">Toys</text><rect x="88" y="216" width="33.2" height="30" rx="5" class="c-brand"/><text x="129.2" y="236" class="tb">₹0.56 lakh</text><rect x="445" y="216" width="62" height="30" rx="15" class="pill"/><text x="476" y="236" class="pill-t" text-anchor="middle">36%</text></svg>
+<p class="so"><b>So what:</b> leakage is 33% to 39% in <i>every</i> category, so this is a company-wide process problem, not one weak product line. Home has the highest refund rate (21.1%).</p></div>
+</section>
+
+<section class="card"><h2>Impact in business terms</h2><h3>What recovering 25% of the losses is worth</h3>
+<table><tr><th>Lever</th><th>Today</th><th>If 25% is recovered</th></tr>
+<tr><td>Cancelled + refunded orders</td><td>₹5.64 lakh</td><td class="num">+₹1.41 lakh</td></tr>
+<tr><td>Pending orders cleared</td><td>₹2.81 lakh</td><td class="num">+₹0.70 lakh</td></tr>
+<tr><td><b>Total</b></td><td>₹7.69 lakh revenue</td><td class="num">+₹2.11 lakh (+27%)</td></tr></table></section>
+
+<section class="grid2">
+<div class="card"><h2>Limitations and assumptions</h2><ul>
+<li>Figures are order values from a sample dataset. Prices are assumed to be in ₹ and the data covers one year only.</li>
+<li>This is revenue, not profit. There is no cost or margin data.</li>
+<li>No status dates or refund reasons, so we cannot tell how old pending orders are or why customers cancel.</li>
+<li>11% of revenue has no customer country, so country analysis is incomplete.</li>
+<li>8 source rows failed data-quality checks and are excluded (see the ETL rejects report).</li>
+<li>Scenarios assume recovered orders complete at the average order value. They are estimates, not forecasts.</li></ul></div>
+<div class="card"><h2>Recommendations and next steps</h2><ul>
+<li><b>Audit the pending backlog</b> within 2 weeks. Cancel stale orders and chase genuine ones. Worth up to ₹0.70 lakh.</li>
+<li><b>Cut cancellations and refunds by 25%</b> with payment checks, stock confirmation and clearer product pages. Worth up to ₹1.41 lakh.</li>
+<li><b>Start with Home</b>, the highest-leakage line, and add refund reasons to the data so causes can be fixed.</li>
+<li><b>Capture country at signup</b> so every sale can be analysed by region.</li>
+<li><b>Next:</b> add cost data for margin, then refresh this dashboard monthly via the pipeline.</li></ul></div>
+</section>
+<footer>Generated by build_dashboard.py from warehouse.db. All figures are computed, none typed by hand.</footer>
+</div></body></html>
